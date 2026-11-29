@@ -36,7 +36,7 @@ Run `AISE4010_Project_Group13.ipynb` **top to bottom** (Kernel -> Restart and Ru
    error bands, robustness, reproducibility cells and smoke test, conclusions. This part starts with its own setup cell and reads the Stage 2 artifacts.
 4. The smoke test at the end of section 27 trains nothing and runs in under a second.
 
-## 5. Expected runtime (2-core CPU)
+## 5. Expected runtime (estimate)
 | Part | From scratch | Repeated run |
 |---|---|---|
 | Stage 1 (sections 1-8) | about 7 minutes | about 7 minutes |
