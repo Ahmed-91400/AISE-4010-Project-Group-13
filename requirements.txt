@@ -1,0 +1,15 @@
+# AISE 4010 Course Project, Group 13 - Beijing PM2.5 one-hour-ahead forecasting
+# Versions below are the ones the notebook was executed with (Python 3.13, Linux, CPU only).
+# Compatible newer minor versions should work; exact pins are given for reproducibility.
+
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+tensorflow==2.21.0
+keras==3.15.1
+
+# to run the notebook
+ipykernel==7.4.0
+notebook>=7
