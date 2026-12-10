@@ -1,0 +1,143 @@
+{
+  "stage": 3,
+  "locked_before_stage3_test_evaluation": true,
+  "family": "CNN",
+  "config": {
+    "filters": 16,
+    "kernel_size": 7,
+    "lr": 0.001
+  },
+  "refit_epochs": 16,
+  "seed": 42,
+  "incumbent_from_stage2": "CNN",
+  "selection": {
+    "primary_metric": "validation RMSE 2013 (ug/m3)",
+    "rule": "lowest validation RMSE among the six Stage 2 family bests and the best Transformer; tie -> fewer parameters",
+    "validation_RMSE": {
+      "MLP": 24.3408,
+      "CNN": 23.8695,
+      "RNN": 24.9757,
+      "LSTM": 24.1745,
+      "GRU": 24.3095,
+      "TCN": 24.0324,
+      "Transformer": 24.8408
+    },
+    "transformer_hpo": {
+      "space": {
+        "d_model": [
+          16,
+          32
+        ],
+        "patch": [
+          3,
+          6
+        ],
+        "lr": [
+          0.001,
+          0.0005
+        ]
+      },
+      "trials": 8,
+      "best_config": {
+        "d_model": 32,
+        "patch": 3,
+        "lr": 0.0005
+      }
+    }
+  },
+  "refit_spec": {
+    "MLP": {
+      "config": {
+        "units": 32,
+        "lr": 0.001
+      },
+      "epochs": 12
+    },
+    "CNN": {
+      "config": {
+        "filters": 16,
+        "kernel_size": 7,
+        "lr": 0.001
+      },
+      "epochs": 16
+    },
+    "RNN": {
+      "config": {
+        "units": 16,
+        "lr": 0.001
+      },
+      "epochs": 16
+    },
+    "LSTM": {
+      "config": {
+        "units": 32,
+        "lr": 0.01
+      },
+      "epochs": 21
+    },
+    "GRU": {
+      "config": {
+        "units": 32,
+        "lr": 0.01
+      },
+      "epochs": 16
+    },
+    "TCN": {
+      "config": {
+        "filters": 8,
+        "kernel_size": 3,
+        "lr": 0.001
+      },
+      "epochs": 22
+    },
+    "Transformer": {
+      "config": {
+        "d_model": 32,
+        "patch": 3,
+        "lr": 0.0005
+      },
+      "epochs": 28
+    }
+  },
+  "preprocessing": {
+    "imputer": "forward fill after the chronological split",
+    "scaler": "StandardScaler on pm2.5",
+    "train_scaler": {
+      "mean": 96.48192541856925,
+      "scale": 88.22258099896675
+    },
+    "train_plus_validation_scaler": {
+      "mean": 97.76150114155251,
+      "scale": 90.77494560490277
+    }
+  },
+  "data": {
+    "source": "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pollution.csv",
+    "target": "pm2.5",
+    "unit": "ug/m3",
+    "horizon_hours": 1,
+    "lookback_hours": 24,
+    "split": "chronological 60/20/20",
+    "train": [
+      "2010-01-02 00:00:00",
+      "2012-12-31 23:00:00"
+    ],
+    "validation": [
+      "2013-01-01 00:00:00",
+      "2013-12-31 23:00:00"
+    ],
+    "test": [
+      "2014-01-01 00:00:00",
+      "2014-12-31 23:00:00"
+    ]
+  },
+  "environment": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}
