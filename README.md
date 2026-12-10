@@ -45,3 +45,5 @@ Run `AISE4010_Project_Group13.ipynb` **top to bottom** (Kernel -> Restart and Ru
 
 The Stage 3 Transformer search and the final refits are logged in `artifacts/stage3_*` and `artifacts/models/`, so a repeated run reuses them.
 Delete those files to retrain from scratch.
+
+**Final commit:** 3b3fec5 (notebook, requirements and data/README.md; the rtifacts/ folder is created when the notebook runs). The only later commit adds this line.
